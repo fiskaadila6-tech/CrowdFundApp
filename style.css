@@ -1,0 +1,148 @@
+:root {
+  --latar: #f5f7fb;
+  --putih: #ffffff;
+  --teks: #111827;
+  --redup: #6b7280;
+  --garis: #e5e7eb;
+  --hijau: #22c97a;
+  --biru: #2f62e6;
+  --gelap: #0f172a;
+  --merah: #ef4444;
+  --ungu: #8b5cf6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--latar);
+  color: var(--teks);
+}
+
+.wadah {
+  width: 100%;
+  max-width: 760px;
+  background: var(--putih);
+  border-radius: 18px;
+  padding: 2.25rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+}
+
+h1 { margin: 0; text-align: center; font-size: 2rem; }
+h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.subjudul { text-align: center; color: var(--redup); margin: .5rem 0 1.5rem; }
+
+/* Tombol dompet */
+.dompet { display: flex; gap: .75rem; }
+.btn-dompet {
+  flex: 1;
+  padding: .85rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+.btn-dompet.rabby { background: var(--gelap); color: #fff; }
+.btn-dompet.metamask { background: var(--biru); color: #fff; }
+.btn-dompet.terhubung { border-color: var(--hijau); }
+
+.info-akun { text-align: center; color: var(--redup); word-break: break-all; margin: .9rem 0 1.25rem; min-height: 1.2em; }
+
+/* Tombol umum */
+button {
+  border: none;
+  border-radius: 10px;
+  padding: .6rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.btn-hijau { background: var(--hijau); color: #fff; width: 100%; padding: .75rem; }
+.btn-merah { background: var(--merah); color: #fff; width: 100%; padding: .75rem; }
+.sekunder { background: transparent; color: var(--biru); border: 1px solid var(--biru); }
+
+/* Form */
+.buat {
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  background: #fafbfd;
+}
+input[type="text"], input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  padding: .65rem .8rem;
+  margin-bottom: .6rem;
+  font-size: .95rem;
+  font-family: inherit;
+}
+.baris { display: flex; gap: .6rem; }
+.baris input { flex: 1; }
+
+/* Daftar kampanye */
+.judul-daftar { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+.judul-daftar h2 { margin: 0; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+.kartu {
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: center;
+  background: #fafbfd;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.kartu h3 { margin: 0; font-size: 1.15rem; word-break: break-word; }
+
+.angka-besar { font-size: 2.2rem; font-weight: 800; line-height: 1.1; margin-top: .4rem; }
+.redup { color: var(--redup); font-size: .9rem; }
+.tengah { text-align: center; }
+
+.lencana {
+  align-self: center;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  color: #fff;
+}
+.lencana.aktif { background: var(--biru); }
+.lencana.berhasil { background: var(--hijau); }
+.lencana.gagal { background: var(--merah); }
+.lencana.dicairkan { background: var(--ungu); }
+
+.bar { height: 10px; background: var(--garis); border-radius: 5px; overflow: hidden; margin: .4rem 0; }
+.bar > div { height: 100%; width: 0; background: var(--hijau); transition: width .4s; }
+
+.aksi { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
+.aksi input { margin: 0; text-align: center; }
+
+/* Kotak pesan di bawah */
+.pesan {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 10px;
+  background: #eef4ff;
+  color: #1e3a8a;
+}
+.pesan.galat { background: #fee2e2; color: #991b1b; }
+.pesan.sukses { background: #dcfce7; color: #166534; }
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .dompet { flex-direction: column; }
+  .wadah { padding: 1.5rem; }
+}

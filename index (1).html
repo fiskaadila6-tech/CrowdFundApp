@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrowdFund UIN - Donasi Transparan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+</head>
+<body>
+  <main class="wadah">
+    <h1>CrowdFund UIN</h1>
+    <p class="subjudul">Donasi transparan di blockchain. Dana aman di smart contract dan bisa di-refund jika target gagal.</p>
+
+    <div class="dompet">
+      <button id="btnRabby" class="btn-dompet rabby">🐰 Hubungkan Rabby Wallet</button>
+      <button id="btnMetamask" class="btn-dompet metamask">🦊 Hubungkan MetaMask</button>
+    </div>
+    <p id="infoAkun" class="info-akun"></p>
+
+    <section id="bagianBuat" class="buat" hidden>
+      <h2>Buat Kampanye Baru</h2>
+      <input type="text" id="inputJudul" placeholder="Judul kampanye" maxlength="80">
+      <div class="baris">
+        <input type="number" id="inputTarget" placeholder="Target (ETH)" min="0" step="0.001">
+        <input type="number" id="inputDurasi" placeholder="Durasi (menit)" min="1" step="1">
+      </div>
+      <button id="btnBuat" class="btn-hijau">Buat Kampanye</button>
+    </section>
+
+    <section id="bagianDaftar" hidden>
+      <div class="judul-daftar">
+        <h2>Daftar Kampanye</h2>
+        <button id="btnMuat" class="sekunder">Muat Ulang</button>
+      </div>
+      <div id="daftarKampanye" class="grid"></div>
+      <p id="kosong" class="redup tengah" hidden>Belum ada kampanye. Buat kampanye pertama di atas.</p>
+    </section>
+
+    <div id="pesan" class="pesan">Silakan hubungkan dompet Anda untuk memulai.</div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
